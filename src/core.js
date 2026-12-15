@@ -2,7 +2,7 @@
 'use strict';
 if (window.__AREDL_WHATIF__) return;
 
-const API = 'https://api.aredl.net/v2/api/aredl';
+const API = 'https://api.aredl.net/v2/api/classic';
 const K_OVER = 'aredl-whatif:overrides';
 const K_DATA = 'aredl-whatif:data3';
 const K_SAMPLES = 'aredl-whatif:samples';
@@ -149,7 +149,7 @@ function remember(p) {
 
 async function loadPlayer(username) {
   await loadData();
-  const res = await origFetch(API + '/profile/' + encodeURIComponent(username));
+  const res = await origFetch(API + '/profile/user/' + encodeURIComponent(username));
   if (!res.ok) throw new Error('profile not found');
   const p = distill(await res.json());
   remember(p);
@@ -447,9 +447,9 @@ async function runRanks() {
   scheduleRefresh();
 }
 
-const RX_PROFILE = /\/v2\/api\/aredl\/profile\/([^/?#]+)/;
-const RX_LEVELS = /\/v2\/api\/aredl\/levels(?:\?|$)/;
-const RX_LB = /\/v2\/api\/aredl\/leaderboard(?:\?|$)/;
+const RX_PROFILE = /\/v2\/api\/(?:aredl|classic)\/profile\/(?:user\/)?([^/?#]+)(?:[?#]|$)/;
+const RX_LEVELS = /\/v2\/api\/(?:aredl|classic)\/levels(?:\?|$)/;
+const RX_LB = /\/v2\/api\/(?:aredl|classic)\/leaderboard(?:\?|$)/;
 
 const asJson = (body, res) => new Response(JSON.stringify(body), {
   status: res.status, statusText: res.statusText, headers: { 'content-type': 'application/json' },
